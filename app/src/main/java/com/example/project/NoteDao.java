@@ -1,0 +1,24 @@
+package com.example.project;
+
+import androidx.room.Dao;
+import androidx.room.Delete;
+import androidx.room.Insert;
+import androidx.room.Query;
+import java.util.List;
+
+@Dao
+public interface NoteDao {
+
+    @Insert
+    void insert(NoteEntity note);
+
+    @Query("SELECT * FROM notes ORDER BY createdDate DESC")
+    List<NoteEntity> getAll();
+
+    @Delete
+    void delete(NoteEntity note);
+
+    // --- เพิ่มเมธอดนี้เข้าไปสำหรับค้นหาตามชื่อเจ้าของ ---
+    @Query("SELECT * FROM notes WHERE ownerName LIKE :searchQuery")
+    List<NoteEntity> searchByOwnerName(String searchQuery);
+}
